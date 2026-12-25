@@ -1,0 +1,337 @@
+.hub {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(1000px 420px at 85% -10%, var(--accent-soft), transparent 70%),
+        var(--bg);
+}
+
+.app-header,
+.hub-main,
+.hub-footer {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.hub-main {
+    flex: 1;
+    padding-bottom: 48px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    padding: 40px 0 36px;
+}
+
+.hero-eyebrow {
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 4.4vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 750;
+    max-width: 14ch;
+}
+
+.hero-sub {
+    margin-top: 14px;
+    max-width: 56ch;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 0;
+}
+
+.summary > div {
+    min-width: 150px;
+    padding: 12px 18px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.summary dt {
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.summary dd {
+    margin: 2px 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-of {
+    color: var(--text-faint);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* ---------- Categories & cards ---------- */
+.category {
+    margin-top: 36px;
+}
+
+.category-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.category-head h2 {
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+}
+
+.category-head p {
+    color: var(--text-faint);
+    font-size: 0.92rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.card-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.card-play {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    transition: background 0.2s, color 0.2s, transform 0.2s var(--ease);
+}
+
+.card:hover .card-play {
+    background: var(--accent);
+    color: var(--accent-ink);
+    transform: scale(1.08);
+}
+
+.card-title {
+    font-size: 1.12rem;
+    letter-spacing: -0.01em;
+}
+
+.card-desc {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+}
+
+.card-config {
+    color: var(--text-faint);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-best {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.card-best .icon {
+    color: var(--warn);
+}
+
+.card-best.empty {
+    color: var(--text-faint);
+    font-weight: 500;
+}
+
+.card-best.empty .icon {
+    color: inherit;
+}
+
+/* ---------- Recent ---------- */
+.recent {
+    list-style: none;
+    margin: 0;
+    padding: 4px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.recent button {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.recent button:hover {
+    background: var(--surface-2);
+}
+
+.recent-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+}
+
+.recent-name {
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.recent-config {
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+}
+
+.recent-value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.recent-time {
+    color: var(--text-faint);
+    font-size: 0.82rem;
+    min-width: 80px;
+    text-align: right;
+}
+
+.hub-footer {
+    padding-top: 20px;
+    padding-bottom: 28px;
+    color: var(--text-faint);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+    .app-header,
+    .hub-main,
+    .hub-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .brand-name {
+        font-size: 0.95rem;
+    }
+    .hero {
+        padding-top: 20px;
+    }
+    .summary > div {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 12px;
+    }
+    .recent-time {
+        display: none;
+    }
+    .recent button {
+        grid-template-columns: auto 1fr auto;
+    }
+}

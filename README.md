@@ -1,51 +1,64 @@
-# Aim Trainer
+# Zigla's Aim Trainer
 
-## 🚀 Live Demo
-[Play Aim Trainer](https://....yet-to-add-link)
+Browser drills for mouse accuracy, clicking speed and reaction time.
 
-## 📌 About The Project
-Aim Trainer is a web-based game that challenges users to improve their aiming speed and accuracy by clicking on targets that appear at random positions. It features different difficulty levels and dynamic scoring mechanisms to keep users engaged.
+**Live:** https://ZiglaCity.github.io/aim-trainer/
 
-## ✨ Features
-- 🎯 **Three Difficulty Levels**: Easy, Medium, and Hard
-- 🏆 **Scoring System**: Measures hits per second (Easy) or accuracy percentage (Medium & Hard)
-- ⏳ **Timer & Target Tracking**: Keeps track of time left and targets remaining
-- 🎨 **Dynamic Styling**: Game-vibe UI with animations
-- 🔄 **Restart & Back Options**: Easily restart or go back to the home screen
+## Drills
 
-## 🖥️ Tech Stack
-- **Frontend**: React.js
-- **Styling**: CSS (Modern UI & Animations)
-- **State Management**: React Hooks (useState, useEffect)
+| Drill | Goal | Scored by |
+| --- | --- | --- |
+| Precision | Hit targets before they shrink away | Points (size, combo, accuracy bonus) |
+| Flick | Hit targets that respawn after every hit | Hits |
+| Tracking | Keep the cursor on a moving target | % time on target |
+| Click Speed | Click as fast as possible | Clicks per second |
+| Reaction Time | Click when the screen turns green | Average ms |
+| Skeet | Shoot flying discs, avoid mines | Points |
+| Number Rush | Click numbers in order | Time |
 
-## ⚡ Installation & Setup
-### 1️⃣ Clone the Repository
+Each drill has its own settings. Personal bests are saved separately for each combination of settings.
+
+## Features
+
+- Personal bests and recent sessions, saved in your browser
+- Light and dark themes
+- Sound effects you can turn off
+- Crosshair and target colour options
+- Keyboard shortcuts: `Enter` start, `R` replay, `Esc` back
+- A link for each drill, e.g. `#/play/skeet`
+
+## Getting started
+
 ```sh
 git clone https://github.com/ZiglaCity/aim-trainer.git
 cd aim-trainer
-```
-### 2️⃣ Install Dependencies
-```sh
 npm install
+npm run dev
 ```
-### 3️⃣ Start the Development Server
-```sh
-npm start
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build for production |
+| `npm run lint` | Lint the code |
+| `npm run deploy` | Build and publish to GitHub Pages |
+
+## Project structure
+
 ```
-This will start the app at `http://localhost:3000`
-
-## 🚀 Deployment
-To deploy, use:
-```sh
-npm run build
+src/
+  components/   UI: hub, game screen, HUD, settings
+  games/        One file per drill, plus registry.js
+  lib/          Hooks, storage, sound, geometry, preferences
+  styles/       CSS
 ```
-Then, deploy to platforms like **Vercel, Netlify, or GitHub Pages**.
 
-## 🤝 Contributing
-Contributions are welcome! Feel free to fork the repo and submit a pull request.
+To add a drill, create a component in `src/games/` and register it in `src/games/registry.js`.
 
-## 📜 License
-This project is licensed under the MIT License.
+## Tech
 
-## 📬 Contact
-- GitHub: [ZiglaCity](https://github.com/ZiglaCity)
+React 19, Vite, plain CSS.
+
+## License
+
+MIT
